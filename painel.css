@@ -1,0 +1,28 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom · job: buy · idea: "An order opens, is marked paid, and only then gives up its print file" · vibe: "quiet order desk in brand teal"
+ * paper: oklch(98.5% 0.006 215) · accent: oklch(84% 0.16 88) · display: Roboto Condensed · body: Instrument Sans · hero: none · nav: top bar · footer: none · imagery: none · signature: the order row that unlocks its file when paid
+ * axes: light/grotesk-condensed/warm · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: H, status kept beside the action it unlocks */
+@import url("./tokens.css");
+@import url("./base.css");
+h1 { font-size: var(--text-xl); } h2 { font-size: var(--text-xl); } h3 { font-size: var(--text-lg); overflow-wrap: anywhere; }
+.barra { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--gutter); background: var(--color-field); color: var(--color-on-field); }
+.barra svg { width: 34px; height: 36px; } .barra .btn { margin-left: auto; }
+main { max-width: 1000px; margin-inline: auto; padding: var(--space-xl) var(--gutter); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-accent); border-radius: var(--radius-input); background: var(--color-accent); color: var(--color-accent-ink); font: 650 var(--text-md)/1.1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-accent-2); } .btn:active { transform: translateY(1px); } .btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn.quieto { background: transparent; color: inherit; border-color: currentColor; font-weight: 500; } .btn.quieto:hover { background: color-mix(in oklab, currentColor 9%, transparent); }
+.campo { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+input:not([type=file]), textarea { width: 100%; min-height: 44px; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-md); } textarea { resize: vertical; font-family: inherit; } input:hover, textarea:hover { border-color: var(--color-ink); }
+.porta { max-width: 420px; } .porta p { margin-block: var(--space-sm); color: var(--color-ink-2); } .porta form { display: grid; gap: var(--space-md); }
+.erro { color: var(--color-error); } .erro:empty, .aviso:empty { display: none; }
+.entrada form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); align-items: end; } .aviso { margin-top: var(--space-sm); }
+nav { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block: var(--space-lg) var(--space-sm); }
+nav button { min-height: 44px; padding: 0 var(--space-md); border: 1px solid transparent; border-radius: var(--radius-input); background: none; color: var(--color-ink-2); cursor: pointer; } nav button:hover { background: var(--color-paper-2); } nav [aria-pressed=true] { border-color: var(--color-field); color: var(--color-ink); font-weight: 650; }
+article { padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } article p { overflow-wrap: anywhere; }
+.cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-md); } .cab strong { margin-left: auto; font: 700 var(--text-xl)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.cab span, small { color: var(--color-muted); font-size: var(--text-sm); }
+.itens { list-style: none; margin: 0; padding: 0; } .itens li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); align-items: center; padding-block: var(--space-xs); } .itens b { overflow-wrap: anywhere; } .itens small { display: block; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); } .estado { font-weight: 650; margin-right: auto; } .divergente { color: var(--color-error); }
+.vazio { padding-block: var(--space-xl); color: var(--color-ink-2); }
+.guarda { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); } .guarda p { flex: 1 1 320px; color: var(--color-ink-2); }
+@media (max-width: 40rem) { .entrada form, .itens li { grid-template-columns: minmax(0, 1fr); } }
